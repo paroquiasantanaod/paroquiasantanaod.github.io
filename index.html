@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paróquia Sant'Ana de Olhos D'Água - MG</title>
+    <style>
+        :root {
+            --primary: #1e3a8a; /* Azul Nobre/Mariano */
+            --secondary: #b45309; /* Dourado Litúrgico */
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --white: #ffffff;
+            --gray: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #111827;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: var(--white);
+            padding: 1rem 1.2rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.75), rgba(15, 23, 42, 0.85)), url('https://unsplash.com') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background-color: #92400e;
+        }
+
+        section {
+            padding: 4rem 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--white);
+            max-width: 100%;
+            padding: 4rem 0;
+        }
+
+        section:nth-of-type(even) .section-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        h2.section-title {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        h3.subsection-title {
+            color: var(--primary);
+            margin: 1.5rem 0 0.5rem 0;
+            font-size: 1.3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .card-alt {
+            background: var(--white);
+            border-left: 4px solid var(--secondary);
+        }
+
+        ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #172554;
+        }
+
+        .social-links a {
+            color: var(--primary);
+            margin-right: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 4px solid var(--secondary);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .placeholder-box {
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Paróquia Sant'Ana de Olhos D'Água - MG</h1>
+        <p>Padroeira: Senhora Sant'Ana</p>
+    </header>
+
+    <nav>
+        <a href="#home">Início</a>
+        <a href="#paroquia">A Paróquia</a>
+        <a href="#horarios">Horários</a>
+        <a href="#pastorais">Pastorais</a>
+        <a href="#sacramentos">Sacramentos</a>
+        <a href="#dizimo">Dízimo</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <!-- 1. HOME -->
+    <div id="home">
+        <section class="hero">
+            <h2>"Sant'Ana, ensina-nos a caminhar em comunidade e comunhão"</h2>
+            <p>Seja muito bem-vindo à nossa comunidade paroquial. Aqui você encontra acolhimento, oração e partilha fraterna de fé.</p>
+            <a href="#horarios" class="btn" style="margin-right: 10px;">Horários das Missas</a>
+            <a href="#dizimo" class="btn" style="background-color: #059669;">Dízimo e Ofertas</a>
+        </section>
+
+        <section>
+            <h2 class="section-title">Avisos da Semana</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>[Aviso Fictício 1]</h3>
+                    <p>Inscrições abertas para a Catequese Infantil e Adulta. Procure os coordenadores no final das missas dominicais.</p>
+                </div>
+                <div class="card">
+                    <h3>[Aviso Fictício 2]</h3>
+                    <p>Reunião geral do Conselho de Pastorais no próximo sábado, às 14h, no salão paroquial da Matriz.</p>
+                </div>
+                <div class="card">
+                    <h3>[Aviso Fictício 3]</h3>
+                    <p>Mutirão de limpeza e organização para a Festa da Padroeira. Contamos com a ajuda de todos os voluntários.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 2. A PARÓQUIA -->
+    <section id="paroquia">
+        <div class="section-content">
+            <h2 class="section-title">A Paróquia (Sobre Nós)</h2>
+            <h3 class="subsection-title">Nossa História</h3>
+            <p>A Paróquia Sant'Ana expressa a fé e a tradição do povo de Olhos D'Água - MG. Erguida em honra à nossa querida padroeira, a Senhora Sant'Ana, a Igreja Matriz é o coração espiritual de nossa cidade, acolhendo gerações de famílias e testemunhando o crescimento da nossa comunidade cristã.</p>
+            
+            <h3 class="subsection-title">Sacerdotes Atuais</h3>
+            <div class="placeholder-box">
+                <strong>[Espaço para Foto do Pároco]</strong>
+                <p>Pároco Atual: [Inserir Nome do Padre Aqui]</p>
+            </div>
+
+            <h3 class="subsection-title">Nossas Comunidades e Capelas</h3>
+            <ul>
+                <li>Igreja Matriz de Senhora Sant'Ana (Centro)</li>
+                <li>[Inserir nome da Comunidade / Capela Rural 1]</li>
+                <li>[Inserir nome da Comunidade / Capela Rural 2]</li>
+                <li>[Inserir nome da Comunidade / Capela Urbana 3]</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 3. HORÁRIOS -->
+    <section id="horarios">
+        <h2 class="section-title">Horários de Celebrações e Atendimento</h2>
+        <div class="grid">
+            <div class="card card-alt">
+                <h3>Santa Missa</h3>
+                <ul>
+                    <li><strong>Domingos:</strong> 08h00 e 19h00 (Igreja Matriz)</li>
+                    <li><strong>Quartas-feiras:</strong> 19h00 (Igreja Matriz)</li>
+                    <li><strong>Comunidades:</strong> [Inserir escala/horários das capelas]</li>
+                </ul>
+            </div>
+            <div class="card card-alt">
+                <h3>Confissões</h3>
+                <p>Os atendimentos de confissão e direção espiritual acontecem nos horários da secretaria ou mediante agendamento prévio por telefone.</p>
+            </div>
+            <div class="card card-alt">
+                <h3>Secretaria Paroquial</h3>
